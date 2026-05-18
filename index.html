@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fuel OS" />
+  <title>Fuel OS — Meal Intelligence</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Meal Intelligence Engine</p>
+        <h1>Fuel OS</h1>
+        <p class="subhead">A 30-second pre-meal strategy gate for energy, satiety, recovery, and carb quality.</p>
+      </div>
+      <div class="status-card">
+        <span id="todayLabel">Today</span>
+        <strong id="currentTime">--:--</strong>
+      </div>
+    </header>
+
+    <section class="card">
+      <label for="entryDate" class="label">Decision date</label>
+      <input id="entryDate" type="date" class="input" />
+      <p class="hint">Version 1 includes a mobile-ready date field for future filtering, review, or export.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>1. Situation</h2>
+        <span class="pill">tap one</span>
+      </div>
+      <div id="situationGrid" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>2. Meal outcome</h2>
+        <span class="pill">what do you need?</span>
+      </div>
+      <div id="outcomeGrid" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>3. Quick gate</h2>
+        <span class="pill">yes / no</span>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="protein" /> Protein is present</label>
+        <label><input type="checkbox" id="fiber" /> Vegetables / fiber are present</label>
+        <label><input type="checkbox" id="fastEnergy" /> I need fast energy now</label>
+        <label><input type="checkbox" id="triggerFood" /> This meal includes a known momentum-loop food</label>
+        <label><input type="checkbox" id="liquidSugar" /> Liquid sugar / sports drink is included</label>
+      </div>
+    </section>
+
+    <section class="result-card" id="resultCard">
+      <p class="eyebrow">Recommendation</p>
+      <h2 id="recommendationTitle">Bean-first default</h2>
+      <p id="recommendationText">Choose a situation and outcome to generate a meal strategy.</p>
+      <div id="tags" class="tags"></div>
+    </section>
+
+    <section class="card">
+      <h2>Carb hierarchy</h2>
+      <div class="tier green">
+        <strong>Foundation</strong>
+        <p>Beans, lentils, chickpeas, vegetables, berries, Greek yogurt + fruit, oats, quinoa.</p>
+      </div>
+      <div class="tier yellow">
+        <strong>Conditional</strong>
+        <p>Rice, pasta, bread, potatoes, tortillas. Use intentionally, pair with protein + fiber, and pre-portion.</p>
+      </div>
+      <div class="tier red">
+        <strong>Fast / situational</strong>
+        <p>Gatorade, sugary drinks, desserts, chips. Best for intense exercise, heat, long duration activity, or deliberate pleasure.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Strategy note</h2>
+      <textarea id="note" class="textarea" placeholder="Optional: e.g., choosing beans + turkey + vegetables; avoiding pasta because portion control feels unstable today."></textarea>
+      <div class="actions">
+        <button id="saveBtn" class="primary">Save decision</button>
+        <button id="clearBtn" class="secondary">Reset</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Recent decisions</h2>
+        <button id="exportBtn" class="link-btn">Export JSON</button>
+      </div>
+      <div id="history" class="history empty">No saved decisions yet.</div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
